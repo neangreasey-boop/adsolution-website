@@ -78,6 +78,7 @@ All repeated content lives in `lib/`:
 - `lib/data/services.ts` — the six services and their bullet lists
 - `lib/data/values.ts` — trust pillars (home), core values, mission and vision (about)
 - `lib/data/process.ts` — "How We Work" steps and the "Attention → Action" workflow
+- `lib/data/apps.ts` — REASEY apps catalog (`/apps`): downloads, demo videos, docs — see [docs/APPS.md](./docs/APPS.md)
 - `lib/data/portfolio.ts` — portfolio projects (**currently placeholders**)
 
 ---

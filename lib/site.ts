@@ -37,6 +37,7 @@ export const nav = [
   { label: "Services", href: "/services" },
   { label: "About", href: "/about" },
   { label: "Portfolio", href: "/portfolio" },
+  { label: "Apps", href: "/apps" },
   { label: "Contact", href: "/contact" },
 ] as const;
 
