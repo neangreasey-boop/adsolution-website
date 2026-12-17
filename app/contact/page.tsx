@@ -6,6 +6,7 @@ import { PageHeader } from "@/components/ui/PageHeader";
 import { Reveal } from "@/components/ui/Reveal";
 import { SocialIcon } from "@/components/ui/SocialIcon";
 import { ContactForm } from "@/components/sections/ContactForm";
+import { T } from "@/components/i18n/T";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -15,9 +16,9 @@ export const metadata: Metadata = {
 };
 
 const expectations = [
-  "A reply from a real person, not an auto-responder",
-  "A clear recommendation on the right services for your goals",
-  "A transparent scope and next steps — no pressure",
+  { en: "A reply from a real person, not an auto-responder", km: "ការឆ្លើយតបពីមនុស្សពិត មិនមែនសារស្វ័យប្រវត្តិ" },
+  { en: "A clear recommendation on the right services for your goals", km: "អនុសាសន៍ច្បាស់លាស់អំពីសេវាកម្មដែលសមស្របនឹងគោលដៅរបស់អ្នក" },
+  { en: "A transparent scope and next steps — no pressure", km: "វិសាលភាពការងារ និងជំហានបន្ទាប់ប្រកបដោយតម្លាភាព ដោយគ្មានការបង្ខិតបង្ខំ" },
 ];
 
 export default function ContactPage() {
@@ -25,8 +26,13 @@ export default function ContactPage() {
     <>
       <PageHeader
         eyebrow="Contact"
-        title="Let's Build Something That Grows."
-        description="Tell us about your business and what you need. We'll come back with a clear recommendation and next steps."
+        title={<T en="Let's Build Something That Grows." km="តោះកសាងអ្វីមួយដែលរីកចម្រើនជាមួយគ្នា។" />}
+        description={
+          <T
+            en="Tell us about your business and what you need. We'll come back with a clear recommendation and next steps."
+            km="ប្រាប់យើងអំពីអាជីវកម្ម និងអ្វីដែលអ្នកត្រូវការ។ យើងនឹងឆ្លើយតបវិញជាមួយអនុសាសន៍ច្បាស់លាស់ និងជំហានបន្ទាប់។"
+          />
+        }
       />
 
       <section className="py-16 sm:py-20 lg:py-24">
@@ -35,7 +41,7 @@ export default function ContactPage() {
             {/* Details */}
             <aside className="lg:col-span-4">
               <Reveal>
-                <h2 className="text-2xl">Contact details</h2>
+                <h2 className="text-2xl"><T en="Contact details" km="ព័ត៌មានទំនាក់ទំនង" /></h2>
                 <ul className="mt-6 space-y-5">
                   <li className="flex gap-4">
                     <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-brand-600 ring-1 ring-inset ring-brand-100">
@@ -53,7 +59,7 @@ export default function ContactPage() {
                       <Phone className="size-[18px]" aria-hidden />
                     </span>
                     <div>
-                      <p className="text-xs font-semibold uppercase tracking-[0.18em] text-muted">Phone</p>
+                      <p className="text-xs font-semibold uppercase tracking-[0.18em] text-muted"><T en="Phone" km="ទូរស័ព្ទ" /></p>
                       {site.phones.map((ph) => (
                         <a key={ph} href={telHref(ph)} className="mt-1 block font-medium text-ink hover:text-brand-600">
                           {ph}
@@ -66,7 +72,7 @@ export default function ContactPage() {
                       <MapPin className="size-[18px]" aria-hidden />
                     </span>
                     <div>
-                      <p className="text-xs font-semibold uppercase tracking-[0.18em] text-muted">Address</p>
+                      <p className="text-xs font-semibold uppercase tracking-[0.18em] text-muted"><T en="Address" km="អាសយដ្ឋាន" /></p>
                       <address className="mt-1 not-italic font-medium leading-relaxed text-ink">
                         {site.address.street},<br />
                         {site.address.commune}, {site.address.district},<br />
@@ -90,15 +96,15 @@ export default function ContactPage() {
                       <Clock className="size-[18px]" aria-hidden />
                     </span>
                     <div>
-                      <p className="text-xs font-semibold uppercase tracking-[0.18em] text-muted">Response time</p>
-                      <p className="mt-1 font-medium text-ink">Usually within 1–2 business days</p>
+                      <p className="text-xs font-semibold uppercase tracking-[0.18em] text-muted"><T en="Response time" km="រយៈពេលឆ្លើយតប" /></p>
+                      <p className="mt-1 font-medium text-ink"><T en="Usually within 1–2 business days" km="ជាធម្មតា ក្នុងរយៈពេល ១–២ ថ្ងៃធ្វើការ" /></p>
                     </div>
                   </li>
                 </ul>
               </Reveal>
 
               <Reveal delay={100} className="mt-10">
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-muted">Follow ADSolution</p>
+                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-muted"><T en="Follow ADSolution" km="តាមដាន ADSolution" /></p>
                 <ul className="mt-4 flex flex-wrap gap-2">
                   {socials.map((s) => (
                     <li key={s.key}>
@@ -119,13 +125,13 @@ export default function ContactPage() {
               <Reveal delay={160} className="mt-10 rounded-xl bg-navy-950 p-6 text-white">
                 <div className="flex items-center gap-2 text-brand-300">
                   <MessageSquareText className="size-4" aria-hidden />
-                  <p className="text-xs font-semibold uppercase tracking-[0.18em]">What to expect</p>
+                  <p className="text-xs font-semibold uppercase tracking-[0.18em]"><T en="What to expect" km="អ្វីដែលអ្នកនឹងទទួលបាន" /></p>
                 </div>
                 <ul className="mt-4 space-y-3 text-sm text-white/75">
                   {expectations.map((e) => (
-                    <li key={e} className="flex gap-2.5">
+                    <li key={e.en} className="flex gap-2.5">
                       <span className="mt-2 size-1.5 shrink-0 rounded-full bg-brand-400" />
-                      {e}
+                      <span><T en={e.en} km={e.km} /></span>
                     </li>
                   ))}
                 </ul>

@@ -4,6 +4,7 @@ import { useState } from "react";
 import { apps, licenseFilters, type LicenseFilterKey } from "@/lib/data/apps";
 import { cn } from "@/lib/utils";
 import { AppCard } from "./AppCard";
+import { T } from "@/components/i18n/T";
 
 /** Filterable app grid (All / Free / Free trial). */
 export function AppCatalog() {
@@ -35,7 +36,7 @@ export function AppCatalog() {
                   : "border-line bg-white text-muted hover:border-brand-300 hover:text-ink",
               )}
             >
-              {f.label}
+              <T en={f.label} km={f.km} />
             </button>
           );
         })}

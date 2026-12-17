@@ -4,6 +4,7 @@ import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Reveal } from "@/components/ui/Reveal";
 import { Button } from "@/components/ui/Button";
 import { ServiceCard } from "./ServiceCard";
+import { T } from "@/components/i18n/T";
 
 export function ServicesSection() {
   return (
@@ -13,12 +14,17 @@ export function ServicesSection() {
         <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
           <SectionHeader
             eyebrow="Services"
-            title="Everything Your Business Needs to Grow Online."
-            description="Six focused service areas — advertising, social, creative, branding, web and digital tools — designed to work together or stand on their own."
+            title={<T en="Everything Your Business Needs to Grow Online." km="អ្វីៗទាំងអស់ ដែលអាជីវកម្មរបស់អ្នកត្រូវការ ដើម្បីរីកចម្រើនលើអនឡាញ។" />}
+            description={
+              <T
+                en="Six focused service areas — advertising, social, creative, branding, web and digital tools — designed to work together or stand on their own."
+                km="សេវាកម្មសំខាន់ៗចំនួន ៦ ផ្នែក ដែលអាចប្រើរួមគ្នា ឬប្រើដាច់ដោយឡែកពីគ្នា។"
+              />
+            }
           />
           <Reveal delay={100} className="shrink-0">
             <Button href="/services" variant="secondary" arrow>
-              View All Services
+              <T en="View All Services" km="មើលសេវាកម្មទាំងអស់" />
             </Button>
           </Reveal>
         </div>

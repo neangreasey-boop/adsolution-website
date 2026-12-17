@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/Button";
 import { WorkflowSection } from "@/components/sections/WorkflowSection";
 import { CTASection } from "@/components/sections/CTASection";
 import { cn } from "@/lib/utils";
+import { T } from "@/components/i18n/T";
 
 export const metadata: Metadata = {
   title: "Services",
@@ -21,8 +22,13 @@ export default function ServicesPage() {
     <>
       <PageHeader
         eyebrow="Services"
-        title="Digital Services Built Around Business Growth."
-        description="Six focused service areas that work together — advertising, social media, creative, branding, web and the digital tools behind them."
+        title={<T en="Digital Services Built Around Business Growth." km="សេវាកម្មឌីជីថល ដែលរៀបចំឡើង ដើម្បីកំណើនអាជីវកម្ម។" />}
+        description={
+          <T
+            en="Six focused service areas that work together — advertising, social media, creative, branding, web and the digital tools behind them."
+            km="សេវាកម្មសំខាន់ៗចំនួន ៦ ផ្នែក ដែលធ្វើការរួមគ្នា៖ ការផ្សាយពាណិជ្ជកម្ម Social Media មាតិកាច្នៃប្រឌិត Branding គេហទំព័រ និងឧបករណ៍ឌីជីថល។"
+          />
+        }
       >
         {/* In-page navigation */}
         <nav aria-label="Services on this page" className="mt-10">
@@ -66,14 +72,14 @@ export default function ServicesPage() {
                   </div>
                   <h2 className="mt-6 text-3xl sm:text-4xl">{s.title}</h2>
                   <p className="mt-5 text-pretty text-lg leading-relaxed text-muted">
-                    {s.description}
+                    <T en={s.description} km={s.km?.description} />
                   </p>
                   <p className="mt-5 border-l-2 border-brand-500 pl-4 text-[15px] font-medium text-ink">
-                    {s.outcome}
+                    <T en={s.outcome} km={s.km?.outcome} />
                   </p>
                   <div className="mt-8">
                     <Button href={`/contact?service=${encodeURIComponent(s.title)}`} arrow>
-                      Talk to ADSolution
+                      <T en="Talk to ADSolution" km="ពិភាក្សាជាមួយ ADSolution" />
                     </Button>
                   </div>
                 </Reveal>
@@ -84,7 +90,7 @@ export default function ServicesPage() {
                 >
                   <div className="card p-7 sm:p-8">
                     <p className="text-xs font-semibold uppercase tracking-[0.18em] text-muted">
-                      What&apos;s included
+                      <T en="What's included" km="អ្វីដែលរួមបញ្ចូល" />
                     </p>
                     <ul className="mt-5 grid gap-3 sm:grid-cols-2">
                       {s.items.map((item) => (
@@ -109,10 +115,15 @@ export default function ServicesPage() {
 
       <WorkflowSection />
       <CTASection
-        title="Not Sure Which Service You Need?"
-        description="Tell us about your goals and we'll recommend the right mix — with a clear scope and no pressure."
-        primary={{ label: "Get a Digital Strategy", href: "/contact" }}
-        secondary={{ label: "See Our Work", href: "/portfolio" }}
+        title={<T en="Not Sure Which Service You Need?" km="មិនប្រាកដថាត្រូវការសេវាកម្មមួយណា?" />}
+        description={
+          <T
+            en="Tell us about your goals and we'll recommend the right mix — with a clear scope and no pressure."
+            km="ប្រាប់យើងពីគោលដៅរបស់អ្នក ហើយយើងនឹងណែនាំសេវាកម្មដែលសមស្រប ជាមួយវិសាលភាពការងារច្បាស់លាស់ ដោយគ្មានការបង្ខិតបង្ខំ។"
+          />
+        }
+        primary={{ label: <T en="Get a Digital Strategy" km="ទទួលបានយុទ្ធសាស្ត្រឌីជីថល" />, href: "/contact" }}
+        secondary={{ label: <T en="See Our Work" km="មើលស្នាដៃរបស់យើង" />, href: "/portfolio" }}
       />
     </>
   );

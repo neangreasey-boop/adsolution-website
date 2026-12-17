@@ -9,6 +9,7 @@ import { cn } from "@/lib/utils";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 import { Logo } from "@/components/ui/Logo";
+import { LanguageSwitch } from "@/components/i18n/LanguageSwitch";
 
 export function Navbar() {
   const pathname = usePathname();
@@ -80,13 +81,16 @@ export function Navbar() {
           ))}
         </nav>
 
-        <div className="hidden lg:block">
+        <div className="hidden items-center gap-3 lg:flex">
+          <LanguageSwitch tone={onDark ? "dark" : "light"} />
           <Button href="/contact" size="md" arrow>
             Get Started
           </Button>
         </div>
 
-        {/* Mobile toggle */}
+        {/* Mobile: language switch + menu toggle */}
+        <div className="flex items-center gap-2 lg:hidden">
+        <LanguageSwitch tone={onDark ? "dark" : "light"} />
         <button
           type="button"
           onClick={() => setOpen((v) => !v)}
@@ -100,6 +104,7 @@ export function Navbar() {
         >
           {open ? <X className="size-6" /> : <Menu className="size-6" />}
         </button>
+        </div>
       </Container>
 
       {/* Mobile drawer */}

@@ -2,9 +2,9 @@ import { cn } from "@/lib/utils";
 import { Reveal } from "./Reveal";
 
 type Props = {
-  eyebrow?: string;
-  title: string;
-  description?: string;
+  eyebrow?: React.ReactNode;
+  title: React.ReactNode;
+  description?: React.ReactNode;
   align?: "left" | "center";
   tone?: "light" | "dark";
   as?: "h1" | "h2";

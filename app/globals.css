@@ -32,8 +32,8 @@
   --color-surface: #f6f8fb; /* subtle section background */
 
   /* Typography */
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-display: var(--font-manrope), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), var(--font-khmer), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: var(--font-manrope), var(--font-inter), var(--font-khmer), ui-sans-serif, system-ui, sans-serif;
 
   /* Motion */
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
@@ -42,6 +42,46 @@
   --shadow-card: 0 1px 2px rgb(11 18 32 / 0.04), 0 8px 24px -12px rgb(11 18 32 / 0.12);
   --shadow-card-hover: 0 1px 2px rgb(11 18 32 / 0.05), 0 20px 40px -16px rgb(37 99 235 / 0.25);
   --shadow-glow: 0 0 0 1px rgb(37 99 235 / 0.35), 0 10px 30px -10px rgb(37 99 235 / 0.55);
+}
+
+/* ------------------------------------------------------------------
+   Bilingual EN / ខ្មែរ — see lib/i18n.ts and components/i18n/T.tsx
+------------------------------------------------------------------- */
+:root:not([data-lang="km"]) [data-l="km"],
+:root[data-lang="km"] [data-l="en"] {
+  display: none !important;
+}
+
+/* Khmer typography: no tracking (breaks clusters), taller lines for
+   stacked vowels and subscripts. */
+[lang="km"]:not(html) {
+  font-family: var(--font-khmer), var(--font-inter), system-ui, sans-serif;
+  letter-spacing: normal;
+  text-transform: none;
+  line-height: 1.85;
+}
+:is(h1, h2, h3, h4) [lang="km"]:not(html) {
+  line-height: 1.45;
+  font-weight: 600;
+}
+/* Headings: break Khmer only at the spaces between phrases, not mid-word */
+:is(h1, h2, h3, h4) .kp {
+  /* atomic when it fits; wraps inside only if wider than the line */
+  display: inline-block;
+  max-width: 100%;
+}
+/* Khmer script reads larger than Latin at the same size */
+:is(h1, h2) [lang="km"]:not(html):not([class]) {
+  font-size: 0.88em;
+}
+/* Small uppercase labels are too small for Khmer */
+:is(.eyebrow, .text-xs, .text-\[11px\]) > [lang="km"]:not(html) {
+  font-size: 13px;
+  line-height: 1.6;
+}
+.font-khmer {
+  font-family: var(--font-khmer), system-ui, sans-serif;
+  letter-spacing: normal;
 }
 
 @layer base {

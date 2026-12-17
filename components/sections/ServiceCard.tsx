@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import type { Service } from "@/lib/data/services";
 import { cn } from "@/lib/utils";
+import { T } from "@/components/i18n/T";
 
 type Props = {
   service: Service;
@@ -25,7 +26,7 @@ export function ServiceCard({ service, expanded = false, className }: Props) {
 
       <h3 className="mt-6 text-xl font-bold">{service.title}</h3>
       <p className="mt-2.5 text-[15px] leading-relaxed text-muted">
-        {service.short}
+        <T en={service.short} km={service.km?.short} />
       </p>
 
       <ul
@@ -41,7 +42,7 @@ export function ServiceCard({ service, expanded = false, className }: Props) {
           </li>
         ))}
         {!expanded && service.items.length > 3 && (
-          <li className="text-muted">+ {service.items.length - 3} more</li>
+          <li className="text-muted"><T en={`+ ${service.items.length - 3} more`} km={`+ ${service.items.length - 3} ទៀត`} /></li>
         )}
       </ul>
 
@@ -50,7 +51,7 @@ export function ServiceCard({ service, expanded = false, className }: Props) {
           href={`/services#${service.slug}`}
           className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-600 transition-colors group-hover:text-brand-700"
         >
-          Learn more<span className="sr-only"> about {service.title}</span>
+          <T en="Learn more" km="ស្វែងយល់បន្ថែម" /><span className="sr-only"> — {service.title}</span>
           <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
         </Link>
       </div>

@@ -1,6 +1,7 @@
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 import { HeroVisual } from "./HeroVisual";
+import { T } from "@/components/i18n/T";
 
 const capabilities = [
   "Digital Advertising",
@@ -31,6 +32,7 @@ export function Hero() {
             className="animate-hero-slide mt-6 text-balance text-[2.6rem] leading-[1.05] text-white sm:text-6xl lg:text-[3.6rem] xl:text-[4.2rem]"
             style={{ animationDelay: "60ms" }}
           >
+            <span data-l="en">
             Digital Solutions That Move Your Business{" "}
             <span className="relative inline-block text-brand-400">
               Forward.
@@ -50,13 +52,21 @@ export function Hero() {
                 />
               </svg>
             </span>
+            </span>
+            <span data-l="km" lang="km" className="block text-[2rem] sm:text-[2.75rem] lg:text-[2.6rem] xl:text-[3rem]">
+              <span className="kp">ដំណោះស្រាយឌីជីថល</span>{" "}
+              <span className="kp">ដែលជំរុញអាជីវកម្មរបស់អ្នក</span>
+              <span className="kp text-brand-400">ឆ្ពោះទៅមុខ។</span>
+            </span>
           </h1>
           <p
             className="animate-hero mt-7 max-w-xl text-pretty text-lg leading-relaxed text-white/65 sm:text-xl"
             style={{ animationDelay: "140ms" }}
           >
-            ADSolution helps businesses grow through strategic advertising,
-            creative content, and modern digital solutions.
+            <T
+              en="ADSolution helps businesses grow through strategic advertising, creative content, and modern digital solutions."
+              km="ADSolution ជួយអាជីវកម្មឱ្យរីកចម្រើន តាមរយៈការផ្សាយពាណិជ្ជកម្មប្រកបដោយយុទ្ធសាស្ត្រ មាតិកាច្នៃប្រឌិត និងដំណោះស្រាយឌីជីថលទំនើប។"
+            />
           </p>
 
           <div
@@ -64,10 +74,10 @@ export function Hero() {
             style={{ animationDelay: "220ms" }}
           >
             <Button href="/contact" size="lg" arrow>
-              Get Started
+              <T en="Get Started" km="ចាប់ផ្តើមឥឡូវនេះ" />
             </Button>
             <Button href="/services" size="lg" variant="outline-light">
-              Explore Our Services
+              <T en="Explore Our Services" km="មើលសេវាកម្មរបស់យើង" />
             </Button>
           </div>
 

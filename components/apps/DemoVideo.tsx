@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Play, Clapperboard } from "lucide-react";
+import { T } from "@/components/i18n/T";
 
 /**
  * Click-to-load YouTube player. Nothing is loaded from YouTube until the
@@ -25,9 +26,9 @@ export function DemoVideo({
       <div className="relative flex aspect-video w-full flex-col items-center justify-center overflow-hidden rounded-xl border border-dashed border-white/15 bg-navy-900 text-center text-white">
         <div className="pointer-events-none absolute inset-0 bg-grid-dark opacity-50" />
         <Clapperboard className="relative size-10 text-brand-300" strokeWidth={1.5} aria-hidden />
-        <p className="relative mt-4 font-display text-lg font-semibold">Demo video coming soon</p>
+        <p className="relative mt-4 font-display text-lg font-semibold"><T en="Demo video coming soon" km="វីដេអូបង្ហាញ នឹងមកដល់ឆាប់ៗ" /></p>
         <p className="relative mt-1 max-w-sm px-6 text-sm text-white/55">
-          A walkthrough of {appName} will be published here.
+          <T en={`A walkthrough of ${appName} will be published here.`} km={`វីដេអូណែនាំការប្រើប្រាស់ ${appName} នឹងត្រូវបានដាក់នៅទីនេះ។`} />
         </p>
       </div>
     );

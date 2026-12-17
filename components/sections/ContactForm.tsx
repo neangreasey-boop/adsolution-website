@@ -6,6 +6,8 @@ import { serviceOptions } from "@/lib/data/services";
 import { site } from "@/lib/site";
 import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
+import { useT } from "@/components/i18n/useLang";
+import { T } from "@/components/i18n/T";
 
 /**
  * CONTACT FORM — backend integration point
@@ -50,6 +52,13 @@ export function ContactForm() {
   const [status, setStatus] = useState<Status>("idle");
   const [errorMsg, setErrorMsg] = useState<string>("");
   const serviceRef = useRef<HTMLSelectElement>(null);
+  const t = useT();
+  /** Khmer display text for option values (submitted values stay English) */
+  const optionKm: Record<string, string> = {
+    "Multiple Services": "សេវាកម្មច្រើន",
+    "Not sure yet": "មិនទាន់ប្រាកដ",
+    "Under $500": "ក្រោម $500",
+  };
 
   // Pre-select a service when arriving from /services (?service=...)
   useEffect(() => {
@@ -110,13 +119,15 @@ export function ContactForm() {
         <span className="flex size-14 items-center justify-center rounded-full bg-brand-50 text-brand-600">
           <CheckCircle2 className="size-7" aria-hidden />
         </span>
-        <h3 className="mt-6 text-2xl">Inquiry sent.</h3>
+        <h3 className="mt-6 text-2xl"><T en="Inquiry sent." km="បានផ្ញើសំណើរួចរាល់។" /></h3>
         <p className="mt-3 max-w-sm text-muted">
-          Thank you — we&apos;ve received your message and will get back to
-          you shortly.
+          <T
+            en="Thank you — we've received your message and will get back to you shortly."
+            km="សូមអរគុណ! យើងបានទទួលសាររបស់អ្នក ហើយនឹងឆ្លើយតបទៅអ្នកក្នុងពេលឆាប់ៗ។"
+          />
         </p>
         <Button variant="ghost" className="mt-8" onClick={() => setStatus("idle")}>
-          Send another inquiry
+          <T en="Send another inquiry" km="ផ្ញើសំណើមួយទៀត" />
         </Button>
       </div>
     );
@@ -129,33 +140,33 @@ export function ContactForm() {
       className="relative rounded-xl border border-line bg-white p-6 shadow-card sm:p-8"
     >
       <div className="grid gap-5 sm:grid-cols-2">
-        <Field label="Full Name" htmlFor="name" required>
-          <input id="name" name="name" type="text" autoComplete="name" required maxLength={120} placeholder="Your name" className={fieldBase} />
+        <Field label={<T en="Full Name" km="ឈ្មោះពេញ" />} htmlFor="name" required>
+          <input id="name" name="name" type="text" autoComplete="name" required maxLength={120} placeholder={t("Your name", "ឈ្មោះរបស់អ្នក")} className={fieldBase} />
         </Field>
-        <Field label="Company" htmlFor="company">
-          <input id="company" name="company" type="text" autoComplete="organization" maxLength={120} placeholder="Company or brand" className={fieldBase} />
+        <Field label={<T en="Company" km="ក្រុមហ៊ុន" />} htmlFor="company">
+          <input id="company" name="company" type="text" autoComplete="organization" maxLength={120} placeholder={t("Company or brand", "ក្រុមហ៊ុន ឬម៉ាកយីហោ")} className={fieldBase} />
         </Field>
         <Field label="Email" htmlFor="email" required>
           <input id="email" name="email" type="email" autoComplete="email" required maxLength={200} placeholder="you@company.com" className={fieldBase} />
         </Field>
-        <Field label="Phone" htmlFor="phone">
+        <Field label={<T en="Phone" km="លេខទូរស័ព្ទ" />} htmlFor="phone">
           <input id="phone" name="phone" type="tel" autoComplete="tel" maxLength={40} placeholder="+855 …" className={fieldBase} />
         </Field>
-        <Field label="Service Interested In" htmlFor="service" required>
-          <Select id="service" name="service" required selectRef={serviceRef} placeholder="Select a service">
+        <Field label={<T en="Service Interested In" km="សេវាកម្មដែលចាប់អារម្មណ៍" />} htmlFor="service" required>
+          <Select id="service" name="service" required selectRef={serviceRef} placeholder={t("Select a service", "ជ្រើសរើសសេវាកម្ម")}>
             {serviceOptions.map((o) => (
-              <option key={o} value={o}>{o}</option>
+              <option key={o} value={o}>{t(o, optionKm[o])}</option>
             ))}
           </Select>
         </Field>
-        <Field label="Budget Range" htmlFor="budget" required>
-          <Select id="budget" name="budget" required placeholder="Select a range">
+        <Field label={<T en="Budget Range" km="ថវិកាប្រហាក់ប្រហែល" />} htmlFor="budget" required>
+          <Select id="budget" name="budget" required placeholder={t("Select a range", "ជ្រើសរើសចន្លោះថវិកា")}>
             {budgetOptions.map((o) => (
-              <option key={o} value={o}>{o}</option>
+              <option key={o} value={o}>{t(o, optionKm[o])}</option>
             ))}
           </Select>
         </Field>
-        <Field label="Message" htmlFor="message" required className="sm:col-span-2">
+        <Field label={<T en="Message" km="សារ" />} htmlFor="message" required className="sm:col-span-2">
           <textarea
             id="message"
             name="message"
@@ -163,7 +174,10 @@ export function ContactForm() {
             rows={5}
             minLength={10}
             maxLength={3000}
-            placeholder="Tell us about your business, your goals and what you need help with."
+            placeholder={t(
+              "Tell us about your business, your goals and what you need help with.",
+              "ប្រាប់យើងអំពីអាជីវកម្ម គោលដៅ និងអ្វីដែលអ្នកត្រូវការជំនួយ។",
+            )}
             className={cn(fieldBase, "resize-y")}
           />
         </Field>
@@ -179,9 +193,9 @@ export function ContactForm() {
         <div role="alert" className="mt-5 flex gap-3 rounded-md border border-red-200 bg-red-50 p-4 text-sm text-red-800">
           <AlertCircle className="mt-0.5 size-4 shrink-0" aria-hidden />
           <div>
-            <p className="font-semibold">We couldn&apos;t send your inquiry.</p>
+            <p className="font-semibold"><T en="We couldn't send your inquiry." km="មិនអាចផ្ញើសំណើរបស់អ្នកបានទេ។" /></p>
             <p className="mt-0.5 text-red-700/90">
-              {errorMsg} Please try again or email us directly at{" "}
+              {errorMsg} <T en="Please try again or email us directly at" km="សូមព្យាយាមម្តងទៀត ឬផ្ញើអ៊ីមែលមកយើងដោយផ្ទាល់តាម" />{" "}
               <a href={`mailto:${site.email}`} className="font-medium underline underline-offset-2">
                 {site.email}
               </a>.
@@ -194,16 +208,16 @@ export function ContactForm() {
         <Button type="submit" size="lg" disabled={status === "submitting"}>
           {status === "submitting" ? (
             <>
-              <Loader2 className="size-4 animate-spin" aria-hidden /> Sending…
+              <Loader2 className="size-4 animate-spin" aria-hidden /> <T en="Sending…" km="កំពុងផ្ញើ…" />
             </>
           ) : (
             <>
-              Send Inquiry <Send className="size-4" aria-hidden />
+              <T en="Send Inquiry" km="ផ្ញើសំណើ" /> <Send className="size-4" aria-hidden />
             </>
           )}
         </Button>
         <p className="text-xs leading-relaxed text-muted">
-          By sending this form you agree to our{" "}
+          <T en="By sending this form you agree to our" km="ដោយការផ្ញើទម្រង់នេះ អ្នកយល់ព្រមនឹង" />{" "}
           <a href="/privacy-policy" className="underline underline-offset-2 hover:text-ink">
             Privacy Policy
           </a>.
@@ -220,7 +234,7 @@ function Field({
   className,
   children,
 }: {
-  label: string;
+  label: React.ReactNode;
   htmlFor: string;
   required?: boolean;
   className?: string;

@@ -104,6 +104,19 @@ No fake clients, testimonials, statistics, awards or results are included anywhe
 - **Motion**: `Reveal` component (IntersectionObserver → CSS transition), hero entrance, hover micro-interactions. All respect `prefers-reduced-motion`.
 - **Layout**: `Container` (max 1280px), 12-column grids, mobile-first breakpoints (`sm` 640 · `md` 768 · `lg` 1024 · `xl` 1280).
 
+## Khmer language (EN | ខ្មែរ)
+
+The header has an **EN | ខ្មែរ** switch. Both languages are in the static HTML; CSS shows the
+active one, the choice is remembered (localStorage) and applied before first paint, and a
+browser set to Khmer opens in Khmer automatically.
+
+- Write bilingual text with `<T en="…" km="…" />` (`components/i18n/T.tsx`).
+- For data in `lib/data/*`, add a `km` field next to the English text.
+- For attributes (placeholders), use `useT()` from `components/i18n/useLang.ts`.
+- Keep the navigation menu, service names, app names and technical terms in English.
+  Legal pages stay English (a Khmer note says so).
+- Khmer font: Kantumruy Pro (SIL OFL), self-hosted, downloaded only when Khmer is shown.
+
 ## Deployment
 
 See **[DEPLOYMENT.md](./DEPLOYMENT.md)** for Cloudflare Pages setup, environment variables and the DNS records to add (without touching the existing Email Routing records).

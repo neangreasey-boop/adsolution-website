@@ -4,6 +4,7 @@ import { Container } from "@/components/ui/Container";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Reveal } from "@/components/ui/Reveal";
 import { Button } from "@/components/ui/Button";
+import { T } from "@/components/i18n/T";
 
 export function WorkflowSection() {
   return (
@@ -14,9 +15,14 @@ export function WorkflowSection() {
       <Container className="relative">
         <SectionHeader
           tone="dark"
-          eyebrow="Our Specialization"
-          title="From Attention to Action."
-          description="ADSolution combines creative production with digital advertising, so your business moves from awareness to measurable results — with one team, one plan."
+          eyebrow={<T en="Our Specialization" km="ជំនាញពិសេសរបស់យើង" />}
+          title={<T en="From Attention to Action." km="ពីការចាប់អារម្មណ៍ ទៅជាសកម្មភាព។" />}
+          description={
+            <T
+              en="ADSolution combines creative production with digital advertising, so your business moves from awareness to measurable results — with one team, one plan."
+              km="ADSolution រួមបញ្ចូលការផលិតមាតិកាច្នៃប្រឌិត ជាមួយការផ្សាយពាណិជ្ជកម្មឌីជីថល ដើម្បីឱ្យអាជីវកម្មរបស់អ្នកឈានពីការស្គាល់ ទៅដល់លទ្ធផលដែលអាចវាស់វែងបាន ដោយក្រុមការងារតែមួយ និងផែនការតែមួយ។"
+            />
+          }
           align="center"
         />
 
@@ -33,16 +39,16 @@ export function WorkflowSection() {
               >
                 <div className="flex items-center justify-between">
                   <span className="font-display text-xs font-bold tracking-[0.2em] text-brand-300">
-                    STEP {i + 1}
+                    <T en={`STEP ${i + 1}`} km={`ជំហានទី ${"០១២៣៤៥៦៧៨៩"[i + 1]}`} />
                   </span>
                   <span
                     className="size-2 rounded-full bg-brand-400"
                     style={{ opacity: 0.35 + i * 0.16 }}
                   />
                 </div>
-                <h3 className="mt-3 text-xl font-bold text-white">{step.title}</h3>
+                <h3 className="mt-3 text-xl font-bold text-white"><T en={step.title} km={step.km?.title} /></h3>
                 <p className="mt-1.5 text-sm leading-relaxed text-white/55">
-                  {step.description}
+                  <T en={step.description} km={step.km?.description} />
                 </p>
               </Reveal>
               {i < workflow.length - 1 && (
@@ -57,11 +63,13 @@ export function WorkflowSection() {
 
         <Reveal delay={200} className="mt-14 flex flex-col items-center gap-4 text-center">
           <p className="max-w-xl text-white/60">
-            Creative that earns attention. Advertising that turns it into
-            action. Optimization that keeps improving the result.
+            <T
+              en="Creative that earns attention. Advertising that turns it into action. Optimization that keeps improving the result."
+              km="មាតិកាច្នៃប្រឌិតដែលទាក់ទាញការចាប់អារម្មណ៍។ ការផ្សាយពាណិជ្ជកម្មដែលបំប្លែងវាទៅជាសកម្មភាព។ ការកែលម្អដែលធ្វើឱ្យលទ្ធផលកាន់តែប្រសើរឡើងជានិច្ច។"
+            />
           </p>
           <Button href="/contact" variant="white" arrow>
-            Start Your Project
+            <T en="Start Your Project" km="ចាប់ផ្តើមគម្រោងរបស់អ្នក" />
           </Button>
         </Reveal>
       </Container>

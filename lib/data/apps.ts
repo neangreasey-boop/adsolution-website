@@ -66,6 +66,20 @@ export type AppEntry = {
   notes?: string[];
   /** For apps that have their own dedicated page outside /apps */
   externalPage?: string;
+  /**
+   * Khmer translations. Arrays follow the same order as the English ones.
+   * Feature titles, step titles, app names and file names stay in English.
+   */
+  km?: {
+    tagline?: string;
+    summary?: string;
+    licenseLabel?: string;
+    licenseDetails?: string[];
+    features?: string[];
+    gettingStarted?: string[];
+    requirements?: string[];
+    notes?: string[];
+  };
 };
 
 export const apps: AppEntry[] = [
@@ -76,6 +90,42 @@ export const apps: AppEntry[] = [
     tagline: "Khmer AI dubbing for Windows",
     summary:
       "REASEY Dubber Pro turns foreign-language videos (Chinese, English and more) into Khmer-dubbed videos. It transcribes the dialogue, translates it into Khmer, generates Khmer voices and renders the finished video — all from one workspace on your own PC.",
+    km: {
+      tagline: "កម្មវិធីបញ្ចូលសំឡេងខ្មែរដោយ AI សម្រាប់ Windows",
+      summary: "REASEY Dubber Pro បំប្លែងវីដេអូភាសាបរទេស (ចិន អង់គ្លេស និងភាសាផ្សេងៗ) ទៅជាវីដេអូនិយាយភាសាខ្មែរ។ កម្មវិធីស្តាប់ និងសរសេរសន្ទនា បកប្រែជាភាសាខ្មែរ បង្កើតសំឡេងខ្មែរ និងនាំចេញវីដេអូដែលរួចរាល់ ទាំងអស់ក្នុងកន្លែងធ្វើការតែមួយ នៅលើកុំព្យូទ័ររបស់អ្នកផ្ទាល់។",
+      licenseLabel: "សាកល្បងឥតគិតថ្លៃ ៧ ថ្ងៃ",
+      licenseDetails: [
+        "ចាប់ផ្តើមការសាកល្បងឥតគិតថ្លៃ ៧ ថ្ងៃ ដោយផ្ទាល់នៅក្នុងកម្មវិធី។",
+        "ការសាកល្បងឥតគិតថ្លៃ មួយដងក្នុងកុំព្យូទ័រមួយ។",
+        "ក្រោយពេលសាកល្បងចប់ ត្រូវការ Licence Key ដើម្បីបន្តប្រើ REASEY Dubber Pro។ សូមទាក់ទង ADSolution ដើម្បីទទួលបាន Licence។",
+        "ត្រូវការអ៊ីនធឺណិត ដើម្បីចាប់ផ្តើមការសាកល្បង និងដើម្បីបើកដំណើរការ Licence។"
+      ],
+      features: [
+        "បំប្លែងសំឡេងទៅជាអក្សរ ដោយប្រើ Whisper (ក្នុងកុំព្យូទ័រ) ឬ Google Gemini ព្រមទាំងសម្គាល់អ្នកនិយាយ។ របៀប Hybrid ត្រូវបានណែនាំសម្រាប់វីដេអូភាគច្រើន។",
+        "បកប្រែសន្ទនាទៅជាភាសាខ្មែរដែលស្តាប់ទៅធម្មជាតិ ដោយប្រើ Google Gemini និង Translation Memory ក្នុងកុំព្យូទ័រ។ អាចកែអក្សរខ្មែរបានដោយផ្ទាល់ក្នុងតារាង Dialogue។",
+        "បង្កើតសំឡេងខ្មែរ ដោយជ្រើសរើស Voice Engine ផ្សេងៗ រួមទាំង Edge TTS ឥតគិតថ្លៃ។ បន្ទាត់ដែលវែងពេក ត្រូវបានសម្គាល់ ហើយអាចកែដោយស្វ័យប្រវត្តិ។",
+        "កែសម្រួលលើ Timeline បន្ថែមអក្សររត់ខ្មែរ (Subtitle) និងនាំចេញវីដេអូដែលបញ្ចូលសំឡេងរួចជា MP4។",
+        "បញ្ចូលភាគទាំងអស់ក្នុង Folder តែម្តង រួចដំណើរការទាំងអស់ដោយ Cook all។ Auto Pilot អាចបន្តដំណើរការយូរៗ ដោយមិនចាំបាច់មានអ្នកមើល។",
+        "ភ្ជាប់ភាគជាច្រើនទៅជាវីដេអូវែងៗ ឧទាហរណ៍ ៥០ ភាគ ទៅជា ៥ Edition (Edition មួយ ១០ ភាគ) ឬកំណត់ចន្លោះភាគតាមចិត្ត។",
+        "បញ្ចូលវីដេអូពីឯកសារ ពី Folder ឬពី Link (YouTube, Douyin, TikTok)។",
+        "Narration Studio, Motion Studio និង Recap Studio បំប្លែងអត្ថបទខ្មែរ និងភាគដែលបកប្រែរួច ទៅជាការនិទាន វីដេអូពន្យល់ និងវីដេអូសង្ខេបរឿង។"
+      ],
+      gettingStarted: [
+        "បើក Settings → API Keys បិទភ្ជាប់ Key រួចចុច Add និង Save។ Key ឥតគិតថ្លៃ អាចយកបានពី Google AI Studio។ ដាក់ Key ច្រើន = Quota ច្រើនជាងមុន។",
+        "ចុច Upload a Folder (Folder ដែលមានភាគទាំងអស់) បន្ថែមឯកសារម្តងមួយៗ ឬបិទភ្ជាប់ Link។ ភាគនីមួយៗនឹងបង្ហាញនៅផ្ទាំង Episodes។",
+        "នៅផ្ទាំង Dialogue ជ្រើស Hybrid ចុច Transcribe រួចចុច Translate។ ចុចពីរដងលើក្រឡា DUB TEXT ដើម្បីកែអក្សរខ្មែរ។",
+        "ជ្រើស Voice Engine នៅរបារខាងក្រោម រួចចុច Generate Voice។ ប្រើ Fix rushed សម្រាប់បន្ទាត់ដែលវែងពេក។",
+        "ចុច Export This → Export dubbed video (MP4) ឬប្រើ Cook all ដើម្បីដំណើរការគ្រប់ភាគ។ ចុច F1 នៅក្នុងកម្មវិធីពេលណាក៏បាន ដើម្បីបើកការណែនាំ។"
+      ],
+      requirements: [
+        "កុំព្យូទ័រ Windows (64-bit)",
+        "អ៊ីនធឺណិត សម្រាប់ការសាកល្បង / ពិនិត្យ Licence និងសម្រាប់ Google Gemini",
+        "Google Gemini API Key (Key ឥតគិតថ្លៃ អាចយកបានពី Google AI Studio)"
+      ],
+      notes: [
+        "សូម Clone តែសំឡេងរបស់អ្នកផ្ទាល់ ឬសំឡេងដែលអ្នកមានការអនុញ្ញាតប៉ុណ្ណោះ ហើយប្រើតែរូបភាព និងភ្លេងដែលអ្នកមានសិទ្ធិប្រើប្រាស់។"
+      ],
+    },
     category: "Video & AI",
     icon: "/apps/reasey-dubber-pro/icon.png",
     platforms: ["Windows"],
@@ -193,6 +243,36 @@ export const apps: AppEntry[] = [
     tagline: "Offline PDF & document toolkit for Windows",
     summary:
       "REASEY Converter is a Windows desktop PDF utility. Convert, merge, split, compress, edit and OCR PDF files — with all processing running locally on your PC. No cloud services and no online APIs.",
+    km: {
+      tagline: "ឧបករណ៍ PDF និងឯកសារ ដំណើរការ Offline សម្រាប់ Windows",
+      summary: "REASEY Converter គឺជាកម្មវិធី PDF សម្រាប់ Windows។ បំប្លែង បញ្ចូលគ្នា បំបែក បង្រួម កែសម្រួល និង OCR ឯកសារ PDF ដោយការដំណើរការទាំងអស់ធ្វើឡើងនៅលើកុំព្យូទ័ររបស់អ្នក។ មិនប្រើ Cloud និងមិនប្រើ API អនឡាញ។",
+      licenseLabel: "ឥតគិតថ្លៃ",
+      licenseDetails: [
+        "ទាញយក និងប្រើប្រាស់ដោយឥតគិតថ្លៃ។"
+      ],
+      features: [
+        "PDF → JPEG, PNG, WebP, TIFF និងអត្ថបទ (Text) ជាមួយ DPI (150 / 300 / 600) និងការកំណត់គុណភាព។",
+        "បង្កើត PDF ដែលអាចស្វែងរកអក្សរបាន ឬទាញអក្សរចេញពីឯកសារស្កេន និងរូបភាព ជាភាសាអង់គ្លេស ខ្មែរ ឬលាយគ្នា ដោយមិនចាំបាច់មានអ៊ីនធឺណិត។",
+        "Merge, Split, រៀបលំដាប់ លុប និងបង្វិលទំព័រ បង្រួម PDF និងបង្កើត PDF ពីរូបភាពច្រើន។",
+        "បន្ថែមចំណារ និងកែសម្រួលឯកសារ ដោយមិនប៉ះពាល់ឯកសារដើម។",
+        "ដាក់ឯកសារច្រើនក្នុងជួរ សម្រាប់ការបំប្លែង OCR ការបង្រួម ឬការបង្វិល ជាមួយការតាមដានដំណើរការ ការផ្អាក / បន្ត និងការរក្សាទុកដោយសុវត្ថិភាព។",
+        "ប្រៀបធៀប PDF ពីរ ទាំងអក្សរ និងរូបភាព ព្រមទាំងពិន្ទុសុខភាព PDF និងការពិនិត្យ OCR។ នាំចេញរបាយការណ៍ជា CSV ឬ TXT។",
+        "បំប្លែងរូបភាពរវាងទម្រង់ (Format) ទូទៅ។",
+        "គាំទ្រព្យញ្ជនៈ ស្រៈ ជើង លេខ និងនិមិត្តសញ្ញារូបិយប័ណ្ណខ្មែរ ពេញលេញ ក្នុងគ្រប់ដំណើរការ។"
+      ],
+      gettingStarted: [
+        "ដំឡើងតាម Installer ឬបើកកំណែ Portable ដោយផ្ទាល់ ដោយមិនចាំបាច់ដំឡើង។",
+        "ជ្រើសឧបករណ៍ពី Sidebar ឧទាហរណ៍ PDF → JPEG, Merge PDF, OCR ឬ Batch Processing។",
+        "ចុច Add ឬអូសទម្លាក់ (Drag & Drop) PDF ឬរូបភាព ចូលកន្លែងធ្វើការ។",
+        "ចាប់ផ្តើមដំណើរការ រួចប្រើ Open Output Folder ដើម្បីមើលលទ្ធផល។"
+      ],
+      requirements: [
+        "Windows 10 (កំណែ 1809 ឬថ្មីជាងនេះ) ឬ Windows 11"
+      ],
+      notes: [
+        "ការដំណើរការទាំងអស់ធ្វើឡើងនៅលើកុំព្យូទ័ររបស់អ្នក — ឯកសាររបស់អ្នកមិនត្រូវបាន Upload ទៅកន្លែងណាទេ។"
+      ],
+    },
     category: "Documents & PDF",
     icon: "/apps/reasey-converter/icon.png",
     platforms: ["Windows"],
@@ -295,6 +375,33 @@ export const apps: AppEntry[] = [
     tagline: "Batch file renaming for Windows",
     summary:
       "REASEY RenameFlow renames hundreds or thousands of files quickly and safely. Preview every change before it happens, and undo a rename if you need to.",
+    km: {
+      tagline: "កម្មវិធីប្តូរឈ្មោះឯកសារច្រើនក្នុងពេលតែមួយ សម្រាប់ Windows",
+      summary: "REASEY RenameFlow ប្តូរឈ្មោះឯកសាររាប់រយ ឬរាប់ពាន់ បានយ៉ាងលឿន និងមានសុវត្ថិភាព។ មើលការផ្លាស់ប្តូរទាំងអស់ជាមុន មុនពេលអនុវត្ត ហើយអាចត្រឡប់ (Undo) វិញបាន បើចាំបាច់។",
+      licenseLabel: "ឥតគិតថ្លៃ",
+      licenseDetails: [
+        "ទាញយក និងប្រើប្រាស់ដោយឥតគិតថ្លៃ។"
+      ],
+      features: [
+        "Product_001.jpg, Product_002.jpg … ឬលេខចៃដន្យ (មិនស្ទួន ឬស្ទួនក៏បាន)។",
+        "ជំនួសអក្សរណាមួយក្នុងឈ្មោះឯកសារ ដោយបែងចែកអក្សរធំ/តូច ឬប្រើ Regular Expression។",
+        "លុបតួអក្សរ លេខ ឬលំនាំ (Pattern) លុបតួអក្សរ N ដំបូង / ចុងក្រោយ ឬលុបអ្វីៗទាំងអស់មុន / ក្រោយសញ្ញាបំបែក ដូចជា |។",
+        "មើលការផ្លាស់ប្តូរទាំងអស់ មុនពេលអនុវត្ត។",
+        "ត្រឡប់ឈ្មោះឯកសារដើមវិញ ក្រោយពេលប្តូរឈ្មោះ។",
+        "អាចរួមបញ្ចូល Folder រង និងតម្រៀបតាមឈ្មោះ កាលបរិច្ឆេទ ទំហំ ឬប្រភេទ មុនពេលប្តូរឈ្មោះ។",
+        "មិនកែប្រែខ្លឹមសារ ឬកន្ទុយឯកសារ (Extension) ទេ លុះត្រាតែអ្នកជ្រើសរើស ហើយព្រមានពីឈ្មោះស្ទួន ឬជាន់គ្នា។",
+        "ដំណើរការជាមួយឈ្មោះឯកសារជាភាសាខ្មែរ ចិន ជប៉ុន កូរ៉េ និង Unicode ផ្សេងៗ។"
+      ],
+      gettingStarted: [
+        "ជ្រើស Folder ឬឯកសារដែលអ្នកចង់ប្តូរឈ្មោះ។",
+        "ជ្រើសរបៀបដាក់លេខ ជំនួសអក្សរ ឬលុបអក្សរ និងរបៀបតម្រៀបឯកសារ។",
+        "ពិនិត្យឈ្មោះថ្មី និងការព្រមានពីឈ្មោះជាន់គ្នា។",
+        "អនុវត្តការប្តូរឈ្មោះ។ បើមិនត្រឹមត្រូវ សូមប្រើ Undo។"
+      ],
+      requirements: [
+        "Windows 10 ឬ Windows 11 (64-bit)"
+      ],
+    },
     category: "File Tools",
     icon: "/apps/reasey-renameflow/icon.png",
     platforms: ["Windows"],
@@ -390,6 +497,10 @@ export const apps: AppEntry[] = [
     tagline: "Facebook Page publishing workflow",
     summary:
       "A publishing workflow application that helps authorized users connect, manage, schedule and publish content to Facebook Pages.",
+    km: {
+      tagline: "លំហូរការងារបង្ហោះមាតិកាលើ Facebook Page",
+      summary: "កម្មវិធីលំហូរការងារបង្ហោះមាតិកា ដែលជួយអ្នកប្រើប្រាស់ដែលមានការអនុញ្ញាត ភ្ជាប់ គ្រប់គ្រង កំណត់ពេល និងបង្ហោះមាតិកាទៅ Facebook Page។",
+    },
     category: "Social Media",
     platforms: ["Web"],
     status: "available",
@@ -414,6 +525,11 @@ export const apps: AppEntry[] = [
     tagline: "Details coming soon",
     summary:
       "Information about this application will be published here soon.",
+    km: {
+      tagline: "ព័ត៌មានលម្អិតនឹងមកដល់ឆាប់ៗ",
+      summary: "ព័ត៌មានអំពីកម្មវិធីនេះ នឹងត្រូវបានផ្សព្វផ្សាយនៅទីនេះឆាប់ៗ។",
+      licenseLabel: "មកដល់ឆាប់ៗ",
+    },
     category: "Video & AI",
     platforms: [],
     status: "coming-soon",
@@ -426,9 +542,9 @@ export const apps: AppEntry[] = [
 ];
 
 export const licenseFilters = [
-  { key: "all", label: "All apps" },
-  { key: "free", label: "Free" },
-  { key: "trial", label: "Free trial" },
+  { key: "all", label: "All apps", km: "កម្មវិធីទាំងអស់" },
+  { key: "free", label: "Free", km: "ឥតគិតថ្លៃ" },
+  { key: "trial", label: "Free trial", km: "សាកល្បងឥតគិតថ្លៃ" },
 ] as const;
 
 export type LicenseFilterKey = (typeof licenseFilters)[number]["key"];

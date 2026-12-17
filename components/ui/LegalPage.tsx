@@ -16,6 +16,9 @@ export function LegalPage({ eyebrow, title, updated, intro, sections }: Props) {
     <>
       <PageHeader eyebrow={eyebrow} title={title} description={intro}>
         <p className="mt-6 text-sm text-white/45">Last updated: {updated}</p>
+        <p data-l="km" lang="km" className="mt-4 inline-block rounded-md border border-white/15 bg-white/5 px-3 py-1.5 text-sm text-white/70">
+          ឯកសារផ្លូវច្បាប់នេះ មានតែជាភាសាអង់គ្លេសប៉ុណ្ណោះ។
+        </p>
       </PageHeader>
       <section className="py-16 sm:py-20">
         <Container size="narrow">

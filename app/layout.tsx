@@ -4,6 +4,7 @@ import { site, socials } from "@/lib/site";
 import { founder } from "@/lib/data/founder";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import { langInitScript } from "@/lib/i18n";
 import "./globals.css";
 
 /* Self-hosted variable fonts (SIL OFL) — no third-party font requests. */
@@ -21,6 +22,16 @@ const manrope = localFont({
   display: "swap",
   weight: "200 800",
   fallback: ["system-ui", "Segoe UI", "Arial", "sans-serif"],
+});
+
+/* Khmer glyphs (Kantumruy Pro). Only downloaded when Khmer text is shown. */
+const kantumruy = localFont({
+  src: "./fonts/kantumruy-pro-khmer-wght-normal.woff2",
+  variable: "--font-khmer",
+  display: "swap",
+  weight: "100 700",
+  preload: false,
+  declarations: [{ prop: "unicode-range", value: "U+1780-17FF, U+19E0-19FF, U+200C-200D, U+25CC" }],
 });
 
 export const metadata: Metadata = {
@@ -108,7 +119,16 @@ const organizationJsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${inter.variable} ${manrope.variable} h-full antialiased`}>
+    <html
+      lang="en"
+      data-lang="en"
+      suppressHydrationWarning
+      className={`${inter.variable} ${manrope.variable} ${kantumruy.variable} h-full antialiased`}
+    >
+      <head>
+        {/* Apply the saved language before first paint (no flash) */}
+        <script dangerouslySetInnerHTML={{ __html: langInitScript }} />
+      </head>
       <body className="flex min-h-full flex-col">
         <a
           href="#main"

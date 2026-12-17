@@ -2,9 +2,9 @@ import { Container } from "./Container";
 import { SectionHeader } from "./SectionHeader";
 
 type Props = {
-  eyebrow: string;
-  title: string;
-  description?: string;
+  eyebrow: React.ReactNode;
+  title: React.ReactNode;
+  description?: React.ReactNode;
   children?: React.ReactNode;
 };
 

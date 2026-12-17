@@ -1,5 +1,6 @@
 import type { AppEntry } from "@/lib/data/apps";
 import { cn } from "@/lib/utils";
+import { T } from "@/components/i18n/T";
 
 const styles = {
   free: "border-emerald-200 bg-emerald-50 text-emerald-700",
@@ -34,7 +35,11 @@ export function LicenseBadge({
         className,
       )}
     >
-      {app.status === "coming-soon" ? "Coming soon" : app.license.label}
+      {app.status === "coming-soon" ? (
+        <T en="Coming soon" km="មកដល់ឆាប់ៗ" />
+      ) : (
+        <T en={app.license.label} km={app.km?.licenseLabel} />
+      )}
     </span>
   );
 }

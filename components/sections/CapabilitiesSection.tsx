@@ -4,6 +4,7 @@ import { Container } from "@/components/ui/Container";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Reveal } from "@/components/ui/Reveal";
 import { Button } from "@/components/ui/Button";
+import { T } from "@/components/i18n/T";
 
 /**
  * "What We Can Do" — shown on the Portfolio page while no real client
@@ -14,9 +15,14 @@ export function CapabilitiesSection() {
     <section className="py-16 sm:py-20 lg:py-24">
       <Container>
         <SectionHeader
-          eyebrow="What We Can Do"
-          title="Our Capabilities."
-          description="Case studies from client projects will be published here as they become available. Until then, this is the work ADSolution delivers across six service areas."
+          eyebrow={<T en="What We Can Do" km="អ្វីដែលយើងអាចធ្វើបាន" />}
+          title={<T en="Our Capabilities." km="សមត្ថភាពរបស់យើង។" />}
+          description={
+            <T
+              en="Case studies from client projects will be published here as they become available. Until then, this is the work ADSolution delivers across six service areas."
+              km="ករណីសិក្សាពីគម្រោងអតិថិជន នឹងត្រូវបានផ្សព្វផ្សាយនៅទីនេះ នៅពេលមានរួចរាល់។ រហូតដល់ពេលនោះ នេះគឺជាការងារដែល ADSolution ផ្តល់ជូនក្នុងសេវាកម្មទាំង ៦ ផ្នែក។"
+            />
+          }
         />
 
         <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -47,11 +53,13 @@ export function CapabilitiesSection() {
 
         <Reveal delay={120} className="mt-12 flex flex-col items-center gap-4 text-center">
           <p className="max-w-lg text-muted">
-            Want to see how these capabilities apply to your business? Tell us
-            about your project and we&apos;ll walk you through our approach.
+            <T
+              en="Want to see how these capabilities apply to your business? Tell us about your project and we'll walk you through our approach."
+              km="ចង់ដឹងថាសមត្ថភាពទាំងនេះអាចប្រើសម្រាប់អាជីវកម្មរបស់អ្នកយ៉ាងដូចម្តេច? ប្រាប់យើងអំពីគម្រោងរបស់អ្នក ហើយយើងនឹងពន្យល់ពីវិធីសាស្ត្ររបស់យើង។"
+            />
           </p>
           <Button href="/contact" arrow>
-            Talk to ADSolution
+            <T en="Talk to ADSolution" km="ពិភាក្សាជាមួយ ADSolution" />
           </Button>
         </Reveal>
       </Container>

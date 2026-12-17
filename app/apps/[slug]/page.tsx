@@ -22,6 +22,7 @@ import { Button } from "@/components/ui/Button";
 import { AppIcon } from "@/components/apps/AppIcon";
 import { LicenseBadge } from "@/components/apps/LicenseBadge";
 import { DemoVideo } from "@/components/apps/DemoVideo";
+import { T } from "@/components/i18n/T";
 
 export const dynamicParams = false;
 
@@ -85,7 +86,7 @@ export default async function AppDetailPage({ params }: Props) {
             href="/apps"
             className="inline-flex items-center gap-1.5 text-sm font-medium text-white/60 transition hover:text-white"
           >
-            <ArrowLeft className="size-4" aria-hidden /> All REASEY apps
+            <ArrowLeft className="size-4" aria-hidden /> <T en="All REASEY apps" km="កម្មវិធី REASEY ទាំងអស់" />
           </Link>
 
           <div className="mt-8 flex flex-col gap-6 sm:flex-row sm:items-center">
@@ -96,18 +97,18 @@ export default async function AppDetailPage({ params }: Props) {
                 <span className="text-xs font-medium uppercase tracking-wider text-white/45">{app.category}</span>
               </div>
               <h1 className="mt-3 text-4xl text-white sm:text-5xl">{app.name}</h1>
-              <p className="mt-2 text-lg font-medium text-brand-300">{app.tagline}</p>
+              <p className="mt-2 text-lg font-medium text-brand-300"><T en={app.tagline} km={app.km?.tagline} /></p>
             </div>
           </div>
 
-          <p className="mt-7 max-w-3xl text-pretty text-lg leading-relaxed text-white/65">{app.summary}</p>
+          <p className="mt-7 max-w-3xl text-pretty text-lg leading-relaxed text-white/65"><T en={app.summary} km={app.km?.summary} /></p>
 
           <dl className="mt-8 flex flex-wrap gap-x-8 gap-y-3 text-sm">
             {app.version && (
               <div className="flex items-center gap-2 text-white/70">
                 <Tag className="size-4 text-brand-300" aria-hidden />
                 <dt className="sr-only">Version</dt>
-                <dd>Version {app.version}</dd>
+                <dd><T en={`Version ${app.version}`} km={`កំណែ ${app.version}`} /></dd>
               </div>
             )}
             {app.platforms.length > 0 && (
@@ -120,17 +121,21 @@ export default async function AppDetailPage({ params }: Props) {
             <div className="flex items-center gap-2 text-white/70">
               <ShieldCheck className="size-4 text-brand-300" aria-hidden />
               <dt className="sr-only">Licence</dt>
-              <dd>{app.license.label}</dd>
+              <dd><T en={app.license.label} km={app.km?.licenseLabel} /></dd>
             </div>
           </dl>
 
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
             <Button href="#download" size="lg">
               <Download className="size-4" aria-hidden />
-              {app.license.type === "trial" ? "Download free trial" : "Download free"}
+              {app.license.type === "trial" ? (
+                <T en="Download free trial" km="ទាញយកកំណែសាកល្បង" />
+              ) : (
+                <T en="Download free" km="ទាញយកឥតគិតថ្លៃ" />
+              )}
             </Button>
             <Button href="#demo" size="lg" variant="outline-light">
-              <PlayCircle className="size-4" aria-hidden /> Watch demo
+              <PlayCircle className="size-4" aria-hidden /> <T en="Watch demo" km="មើលវីដេអូបង្ហាញ" />
             </Button>
           </div>
         </Container>
@@ -161,9 +166,9 @@ export default async function AppDetailPage({ params }: Props) {
           <Reveal className="grid items-start gap-10 lg:grid-cols-12 lg:gap-14">
             <div className="lg:col-span-4">
               <p className="eyebrow">Demo</p>
-              <h2 className="mt-4 text-3xl sm:text-4xl">See it in action.</h2>
+              <h2 className="mt-4 text-3xl sm:text-4xl"><T en="See it in action." km="មើលការប្រើប្រាស់ជាក់ស្តែង។" /></h2>
               <p className="mt-4 text-pretty leading-relaxed text-muted">
-                Watch how {app.name} works before you download.
+                <T en={`Watch how ${app.name} works before you download.`} km={`មើលពីរបៀបដែល ${app.name} ដំណើរការ មុនពេលទាញយក។`} />
               </p>
             </div>
             <div className="lg:col-span-8">
@@ -179,17 +184,17 @@ export default async function AppDetailPage({ params }: Props) {
           <Reveal className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <p className="eyebrow">Documentation</p>
-              <h2 className="mt-4 text-3xl sm:text-4xl">Features &amp; guide.</h2>
+              <h2 className="mt-4 text-3xl sm:text-4xl"><T en="Features & guide." km="មុខងារ និងការណែនាំ។" /></h2>
             </div>
             {app.guidePdf && (
               <Button href={app.guidePdf} variant="secondary">
-                <FileText className="size-4" aria-hidden /> User guide (PDF)
+                <FileText className="size-4" aria-hidden /> <T en="User guide (PDF)" km="សៀវភៅណែនាំ (PDF)" />
               </Button>
             )}
           </Reveal>
 
           {/* Features */}
-          <h3 className="mt-12 text-xs font-semibold uppercase tracking-[0.18em] text-muted">Key features</h3>
+          <h3 className="mt-12 text-xs font-semibold uppercase tracking-[0.18em] text-muted"><T en="Key features" km="មុខងារសំខាន់ៗ" /></h3>
           <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {app.features.map((f, i) => (
               <Reveal key={f.title} delay={(i % 4) * 60} className="h-full">
@@ -198,7 +203,7 @@ export default async function AppDetailPage({ params }: Props) {
                     <Check className="size-4" strokeWidth={3} aria-hidden />
                   </span>
                   <h4 className="mt-4 text-base font-bold">{f.title}</h4>
-                  <p className="mt-2 text-[14px] leading-relaxed text-muted">{f.description}</p>
+                  <p className="mt-2 text-[14px] leading-relaxed text-muted"><T en={f.description} km={app.km?.features?.[i]} /></p>
                 </div>
               </Reveal>
             ))}
@@ -207,7 +212,7 @@ export default async function AppDetailPage({ params }: Props) {
           <div className="mt-14 grid gap-10 lg:grid-cols-12 lg:gap-14">
             {/* Getting started */}
             <div className="lg:col-span-7">
-              <h3 className="text-xs font-semibold uppercase tracking-[0.18em] text-muted">Quick start</h3>
+              <h3 className="text-xs font-semibold uppercase tracking-[0.18em] text-muted"><T en="Quick start" km="ការណែនាំចាប់ផ្តើម" /></h3>
               <ol className="mt-5 space-y-3">
                 {app.gettingStarted.map((s, i) => (
                   <Reveal as="li" key={s.title} delay={i * 60} className="flex gap-4 rounded-xl border border-line bg-white p-5">
@@ -216,7 +221,7 @@ export default async function AppDetailPage({ params }: Props) {
                     </span>
                     <div>
                       <h4 className="font-bold">{s.title}</h4>
-                      <p className="mt-1 text-[14.5px] leading-relaxed text-muted">{s.description}</p>
+                      <p className="mt-1 text-[14.5px] leading-relaxed text-muted"><T en={s.description} km={app.km?.gettingStarted?.[i]} /></p>
                     </div>
                   </Reveal>
                 ))}
@@ -227,13 +232,13 @@ export default async function AppDetailPage({ params }: Props) {
             <div className="space-y-6 lg:col-span-5">
               <Reveal className="rounded-xl border border-line bg-white p-6">
                 <h3 className="flex items-center gap-2 font-bold">
-                  <Monitor className="size-4 text-brand-500" aria-hidden /> System requirements
+                  <Monitor className="size-4 text-brand-500" aria-hidden /> <T en="System requirements" km="តម្រូវការប្រព័ន្ធ" />
                 </h3>
                 <ul className="mt-4 space-y-2 text-[14.5px] text-ink/80">
-                  {app.requirements.map((r) => (
+                  {app.requirements.map((r, i) => (
                     <li key={r} className="flex gap-2.5">
                       <span className="mt-2 size-1.5 shrink-0 rounded-full bg-brand-500" />
-                      {r}
+                      <span><T en={r} km={app.km?.requirements?.[i]} /></span>
                     </li>
                   ))}
                 </ul>
@@ -241,13 +246,13 @@ export default async function AppDetailPage({ params }: Props) {
 
               <Reveal delay={80} className="rounded-xl bg-navy-950 p-6 text-white">
                 <h3 className="flex items-center gap-2 font-bold text-white">
-                  <ShieldCheck className="size-4 text-brand-300" aria-hidden /> Licence: {app.license.label}
+                  <ShieldCheck className="size-4 text-brand-300" aria-hidden /> <T en={`Licence: ${app.license.label}`} km={app.km?.licenseLabel && `អាជ្ញាប័ណ្ណ៖ ${app.km.licenseLabel}`} />
                 </h3>
                 <ul className="mt-4 space-y-2 text-[14.5px] text-white/75">
-                  {app.license.details.map((d) => (
+                  {app.license.details.map((d, i) => (
                     <li key={d} className="flex gap-2.5">
                       <span className="mt-2 size-1.5 shrink-0 rounded-full bg-brand-400" />
-                      {d}
+                      <span><T en={d} km={app.km?.licenseDetails?.[i]} /></span>
                     </li>
                   ))}
                 </ul>
@@ -256,7 +261,7 @@ export default async function AppDetailPage({ params }: Props) {
                     href={`mailto:${site.email}?subject=${encodeURIComponent(`Licence: ${app.name}`)}`}
                     className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-brand-300 hover:text-white"
                   >
-                    <Mail className="size-4" aria-hidden /> Ask about a licence
+                    <Mail className="size-4" aria-hidden /> <T en="Ask about a licence" km="សាកសួរអំពី Licence" />
                   </a>
                 )}
               </Reveal>
@@ -265,8 +270,8 @@ export default async function AppDetailPage({ params }: Props) {
                 <Reveal delay={120} className="flex gap-3 rounded-xl border border-amber-200 bg-amber-50 p-5 text-sm leading-relaxed text-amber-900">
                   <Info className="mt-0.5 size-4 shrink-0" aria-hidden />
                   <div className="space-y-2">
-                    {app.notes.map((n) => (
-                      <p key={n}>{n}</p>
+                    {app.notes.map((n, i) => (
+                      <p key={n}><T en={n} km={app.km?.notes?.[i]} /></p>
                     ))}
                   </div>
                 </Reveal>
@@ -282,11 +287,17 @@ export default async function AppDetailPage({ params }: Props) {
           <Reveal className="max-w-2xl">
             <p className="eyebrow">Download</p>
             <h2 className="mt-4 text-3xl sm:text-4xl">
-              {app.license.type === "trial" ? "Start your free trial." : "Download for free."}
+              {app.license.type === "trial" ? (
+                <T en="Start your free trial." km="ចាប់ផ្តើមសាកល្បងឥតគិតថ្លៃ។" />
+              ) : (
+                <T en="Download for free." km="ទាញយកដោយឥតគិតថ្លៃ។" />
+              )}
             </h2>
             <p className="mt-4 text-pretty leading-relaxed text-muted">
-              Choose the installer, or the portable version that runs without installing.
-              {app.license.type === "trial" && " The trial starts inside the app after you install it."}
+              <T
+                en={`Choose the installer, or the portable version that runs without installing.${app.license.type === "trial" ? " The trial starts inside the app after you install it." : ""}`}
+                km={`ជ្រើសរើស Installer ឬកំណែ Portable ដែលដំណើរការដោយមិនចាំបាច់ដំឡើង។${app.license.type === "trial" ? " ការសាកល្បងចាប់ផ្តើមនៅក្នុងកម្មវិធី ក្រោយពេលដំឡើងរួច។" : ""}`}
+              />
             </p>
           </Reveal>
 
@@ -307,18 +318,18 @@ export default async function AppDetailPage({ params }: Props) {
                   </div>
                   <dl className="mt-5 space-y-1.5 text-sm">
                     <div className="flex gap-2">
-                      <dt className="w-16 shrink-0 text-muted">File</dt>
+                      <dt className="w-16 shrink-0 text-muted"><T en="File" km="ឯកសារ" /></dt>
                       <dd className="break-all font-medium">{d.fileName}</dd>
                     </div>
                     {d.size && (
                       <div className="flex gap-2">
-                        <dt className="w-16 shrink-0 text-muted">Size</dt>
+                        <dt className="w-16 shrink-0 text-muted"><T en="Size" km="ទំហំ" /></dt>
                         <dd className="font-medium">{d.size}</dd>
                       </div>
                     )}
                     {app.version && (
                       <div className="flex gap-2">
-                        <dt className="w-16 shrink-0 text-muted">Version</dt>
+                        <dt className="w-16 shrink-0 text-muted"><T en="Version" km="កំណែ" /></dt>
                         <dd className="font-medium">{app.version}</dd>
                       </div>
                     )}
@@ -326,7 +337,7 @@ export default async function AppDetailPage({ params }: Props) {
                   <div className="mt-auto pt-7">
                     {d.url ? (
                       <Button href={d.url} size="lg" className="w-full">
-                        <Download className="size-4" aria-hidden /> Download {d.kind === "portable" ? "portable" : "installer"}
+                        <Download className="size-4" aria-hidden /> <T en={`Download ${d.kind === "portable" ? "portable" : "installer"}`} km={`ទាញយក ${d.kind === "portable" ? "Portable" : "Installer"}`} />
                       </Button>
                     ) : (
                       <div>
@@ -334,7 +345,7 @@ export default async function AppDetailPage({ params }: Props) {
                           aria-disabled="true"
                           className="flex h-13 w-full cursor-not-allowed items-center justify-center rounded-md border border-dashed border-line bg-surface text-[15px] font-semibold text-muted"
                         >
-                          Download link coming soon
+                          <T en="Download link coming soon" km="Link ទាញយកនឹងមកដល់ឆាប់ៗ" />
                         </span>
                       </div>
                     )}
@@ -347,9 +358,9 @@ export default async function AppDetailPage({ params }: Props) {
           {!hasLinks && (
             <Reveal delay={120} className="mt-6">
               <p className="flex flex-col gap-3 rounded-lg border border-line bg-surface px-5 py-4 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
-                <span>Download links are being prepared. Want it now? Ask us and we&apos;ll send you the file.</span>
+                <span><T en="Download links are being prepared. Want it now? Ask us and we'll send you the file." km="Link ទាញយកកំពុងត្រូវបានរៀបចំ។ ចង់បានឥឡូវនេះ? សូមសួរយើង ហើយយើងនឹងផ្ញើឯកសារជូនអ្នក។" /></span>
                 <a href={requestHref} className="inline-flex items-center gap-2 font-semibold text-brand-600 hover:text-brand-700">
-                  <Mail className="size-4" aria-hidden /> Request download
+                  <Mail className="size-4" aria-hidden /> <T en="Request download" km="ស្នើសុំទាញយក" />
                 </a>
               </p>
             </Reveal>
@@ -357,7 +368,7 @@ export default async function AppDetailPage({ params }: Props) {
 
           <Reveal delay={160} className="mt-10 text-sm text-muted">
             <p>
-              Download {app.name} only from adsolution.men. Need help installing? Contact{" "}
+              <T en={`Download ${app.name} only from adsolution.men. Need help installing? Contact`} km={`សូមទាញយក ${app.name} ពី adsolution.men តែប៉ុណ្ណោះ។ ត្រូវការជំនួយក្នុងការដំឡើង? ទាក់ទង`} />{" "}
               <a href={`mailto:${site.email}`} className="font-medium text-brand-600 hover:underline">
                 {site.email}
               </a>

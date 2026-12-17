@@ -5,6 +5,7 @@ import { services } from "@/lib/data/services";
 import { Container } from "@/components/ui/Container";
 import { Logo } from "@/components/ui/Logo";
 import { SocialIcon } from "@/components/ui/SocialIcon";
+import { T } from "@/components/i18n/T";
 
 const legal = [
   { label: "Privacy Policy", href: "/privacy-policy" },
@@ -26,8 +27,10 @@ export function Footer() {
               {site.tagline}
             </p>
             <p className="mt-3 max-w-sm text-sm leading-relaxed text-white/55">
-              A digital advertising and creative solutions agency helping
-              businesses build, grow and improve their digital presence.
+              <T
+                en="A digital advertising and creative solutions agency helping businesses build, grow and improve their digital presence."
+                km="ភ្នាក់ងារផ្សាយពាណិជ្ជកម្មឌីជីថល និងដំណោះស្រាយច្នៃប្រឌិត ដែលជួយអាជីវកម្មកសាង ពង្រីក និងកែលម្អវត្តមានឌីជីថលរបស់ខ្លួន។"
+              />
             </p>
 
             <ul className="mt-7 flex items-center gap-2" aria-label="Social media">
@@ -130,7 +133,7 @@ export function Footer() {
                 href="/contact"
                 className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-brand-300 transition hover:text-white"
               >
-                Talk to ADSolution →
+                <T en="Talk to ADSolution →" km="ពិភាក្សាជាមួយ ADSolution →" />
               </Link>
             </div>
           </div>
